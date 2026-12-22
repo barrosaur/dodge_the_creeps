@@ -3,6 +3,7 @@ signal hit
 
 @export var speed = 400 # player speed
 var screen_size # size of game window
+var shield_count:int = 0;
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -50,3 +51,12 @@ func start(pos):
 	position = pos
 	show()
 	$CollisionShape2D.disabled = false
+
+func add_shield() -> bool:
+	if shield_count == 3:
+		print("Max Shields!")
+		return false
+
+	shield_count += 1
+	print(shield_count)
+	return true

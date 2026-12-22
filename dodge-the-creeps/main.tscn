@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bfaexhaohh8qb" path="res://main.gd" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://d2c1s3qmdi4ti" path="res://player.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://drx8gkc8yay1y" path="res://mob.tscn" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://dk0hghhv20k3k" path="res://shield.tscn" id="3_7mycd"]
 [ext_resource type="AudioStream" uid="uid://o23hwi0ucrwh" path="res://assets/art/gameover.wav" id="3_lquwl"]
 [ext_resource type="PackedScene" uid="uid://cvqvw7ypmtpn2" path="res://hud.tscn" id="4_1bvp3"]
 
@@ -32,6 +33,7 @@ point_count = 5
 [node name="Main" type="Node" unique_id=1188944780]
 script = ExtResource("1_h2yge")
 mob_scene = ExtResource("2_1bvp3")
+shield_scene = ExtResource("3_7mycd")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1904973536]
 anchors_preset = 15
@@ -72,8 +74,12 @@ position = Vector2(-236, -446)
 
 [node name="HUD" parent="." unique_id=871773603 instance=ExtResource("4_1bvp3")]
 
+[node name="ShieldSpawnTimer" type="Timer" parent="." unique_id=1295464678]
+one_shot = true
+
 [connection signal="hit" from="Player" to="." method="game_over"]
 [connection signal="timeout" from="MobTimer" to="." method="_on_mob_timer_timeout"]
 [connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timer_timeout"]
 [connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]
 [connection signal="start_game" from="HUD" to="." method="new_game"]
+[connection signal="timeout" from="ShieldSpawnTimer" to="." method="_on_shield_spawn_timer_timeout"]

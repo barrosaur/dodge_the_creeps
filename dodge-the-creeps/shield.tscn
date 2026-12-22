@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dk0hghhv20k3k"]
+
+[ext_resource type="Script" uid="uid://ds8g37qgbhch2" path="res://shield.gd" id="1_ffst0"]
+[ext_resource type="Texture2D" uid="uid://cmquphplfkd7j" path="res://assets/art/shield.png" id="1_vuocu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ffst0"]
+size = Vector2(23, 20)
+
+[node name="Shield" type="Area2D" unique_id=990940874]
+collision_layer = 8
+collision_mask = 256
+script = ExtResource("1_ffst0")
+
+[node name="ShieldDisappearTimer" type="Timer" parent="." unique_id=1339516975]
+
+[node name="ShieldSprite" type="Sprite2D" parent="." unique_id=999862070]
+texture = ExtResource("1_vuocu")
+
+[node name="ShieldCollision" type="CollisionShape2D" parent="." unique_id=1923394523]
+position = Vector2(0.5, -2)
+shape = SubResource("RectangleShape2D_ffst0")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

@@ -1,6 +1,7 @@
 extends Node
 
 @export var mob_scene: PackedScene
+@export var shield_scene:PackedScene
 var score
 
 # Called when the node enters the scene tree for the first time.
@@ -19,6 +20,7 @@ func game_over() -> void:
 	$HUD.show_game_over()
 	$Music.stop()
 	$DeathSound.play()
+	$ShieldSpawnTimer.stop()
 
 func new_game():
 	score = 0
@@ -45,7 +47,6 @@ func _on_mob_timer_timeout() -> void:
 	
 	add_child(mob)
 
-
 func _on_score_timer_timeout() -> void:
 	score += 1
 	$HUD.update_score(score)
@@ -53,3 +54,20 @@ func _on_score_timer_timeout() -> void:
 func _on_start_timer_timeout() -> void:
 	$MobTimer.start()
 	$ScoreTimer.start()
+
+	# spawn timer random
+	$ShieldSpawnTimer.wait_time = randi_range(3, 8)
+	$ShieldSpawnTimer.start()
+
+
+func _on_shield_spawn_timer_timeout() -> void:
+	var screen_size = get_viewport().get_visible_rect().size
+	var margin:int = 16
+	var shield = shield_scene.instantiate()
+	var shield_spawn_x:float = randf_range(margin, screen_size.x - margin)
+	var shield_spawn_y:float = randf_range(margin, screen_size.y - margin)
+	
+	var shieldSpawnLocation:Vector2 = Vector2(shield_spawn_x, shield_spawn_y)
+	shield.position = shieldSpawnLocation
+
+	add_child(shield)
