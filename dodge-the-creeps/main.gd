@@ -56,8 +56,7 @@ func _on_start_timer_timeout() -> void:
 	$ScoreTimer.start()
 
 	# spawn timer random
-	$ShieldSpawnTimer.wait_time = randi_range(3, 8)
-	$ShieldSpawnTimer.start()
+	_on_shield_disappear()
 
 
 func _on_shield_spawn_timer_timeout() -> void:
@@ -70,4 +69,9 @@ func _on_shield_spawn_timer_timeout() -> void:
 	var shieldSpawnLocation:Vector2 = Vector2(shield_spawn_x, shield_spawn_y)
 	shield.position = shieldSpawnLocation
 
+	shield.shield_disappear.connect(_on_shield_disappear)
 	add_child(shield)
+
+func _on_shield_disappear():
+	$ShieldSpawnTimer.wait_time = randi_range(3, 8)
+	$ShieldSpawnTimer.start()

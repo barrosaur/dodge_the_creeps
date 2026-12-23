@@ -12,6 +12,8 @@ collision_mask = 256
 script = ExtResource("1_ffst0")
 
 [node name="ShieldDisappearTimer" type="Timer" parent="." unique_id=1339516975]
+wait_time = 3.0
+autostart = true
 
 [node name="ShieldSprite" type="Sprite2D" parent="." unique_id=999862070]
 texture = ExtResource("1_vuocu")
@@ -21,3 +23,4 @@ position = Vector2(0.5, -2)
 shape = SubResource("RectangleShape2D_ffst0")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="timeout" from="ShieldDisappearTimer" to="." method="_on_shield_disappear_timer_timeout"]

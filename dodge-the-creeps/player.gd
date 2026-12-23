@@ -1,5 +1,6 @@
 extends Area2D
 signal hit
+signal shields_changed(count:int)
 
 @export var speed = 400 # player speed
 var screen_size # size of game window
@@ -54,9 +55,8 @@ func start(pos):
 
 func add_shield() -> bool:
 	if shield_count == 3:
-		print("Max Shields!")
 		return false
 
 	shield_count += 1
-	print(shield_count)
+	shields_changed.emit(shield_count)
 	return true

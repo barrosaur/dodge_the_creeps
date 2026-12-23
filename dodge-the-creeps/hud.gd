@@ -17,6 +17,7 @@ func show_message(text):
 
 func show_game_over():
 	show_message("Game Over")
+	$ShieldCountDisplay.hide()
 	await $MessageTimer.timeout
 	
 	$Message.text = "Dodge the Creeps"
@@ -31,7 +32,12 @@ func update_score(score):
 func _on_start_button_pressed() -> void:
 	$StartButton.hide()
 	start_game.emit()
+	$ShieldCountDisplay.show()
+	shield_counter(0)
 
 
 func _on_message_timer_timeout() -> void:
 	$Message.hide()
+
+func shield_counter(shield_count:int):
+	$ShieldCountDisplay.text = "Shield count: " + str(shield_count)
