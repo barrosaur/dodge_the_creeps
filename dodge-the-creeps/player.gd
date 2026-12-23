@@ -44,14 +44,23 @@ func _process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	hide()
-	hit.emit()
-	$CollisionShape2D.set_deferred("disabled", true);
+
+	# if grace timer is still running
+	if $GraceTimer.is_stopped():
+		if shield_count == 0:
+			hide()
+			hit.emit()
+			$CollisionShape2D.set_deferred("disabled", true);
+		else:
+			$GraceTimer.start()
+			shield_count -= 1
+			shields_changed.emit(shield_count)
 
 func start(pos):
 	position = pos
 	show()
 	$CollisionShape2D.disabled = false
+	shield_count = 0
 
 func add_shield() -> bool:
 	if shield_count == 3:

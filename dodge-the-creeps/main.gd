@@ -61,7 +61,7 @@ func _on_start_timer_timeout() -> void:
 
 func _on_shield_spawn_timer_timeout() -> void:
 	var screen_size = get_viewport().get_visible_rect().size
-	var margin:int = 16
+	var margin:int = 64
 	var shield = shield_scene.instantiate()
 	var shield_spawn_x:float = randf_range(margin, screen_size.x - margin)
 	var shield_spawn_y:float = randf_range(margin, screen_size.y - margin)
